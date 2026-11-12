@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./assets/css/index.css" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <script src="./js/util.js" defer></script>
+    <script src="./js/render.js" defer></script>
+    <script src="./js/components/header.js" defer></script>
+    <script src="./js/components/footer.js" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="wrapper">
+        <!-- Header Component Placeholder -->
+        <div id="header"><h1>Header</h1></div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+          <h2>Select Your Role</h2>
+          <div class="role-buttons">
+            <button id="adminBtn" onclick="selectRole('Admin')">Admin</button>
+            <button id="patientBtn" onclick="selectRole('Patient')">
+              Patient
+            </button>
+            <button id="doctorBtn" onclick="selectRole('Doctor')">
+              Doctor
+            </button>
+          </div>
+        </main>
+
+        <!-- Footer Component Placeholder -->
+        <div id="footer"><h1>Footer</h1></div>
+      </div>
+
+      <div id="modal" class="modal">
+        <div class="modal-content">        
+          <button id="closeModal">Close</button>
+          <div id="modal-body">
+            <!-- Dynamic content injected via JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./js/services/index.js" defer></script>
+  </body>
+</html>
