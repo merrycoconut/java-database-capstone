@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Doctor Dashboard</title>
+
+    <link rel="stylesheet" href="../../static/assets/css/doctorDashboard.css" />
+    <link rel="stylesheet" href="../../static/assets/css/style.css" />
+    <!-- <link rel="stylesheet" th:href="@{/assets/css/adminDashboard.css}" /> -->
+    <!-- <link rel="stylesheet" th:href="@{/assets/css/doctorDashboard.css}" /> -->
+    <!-- <link rel="stylesheet" th:href="@{/assets/css/style.css}" /> -->
+    <script th:src="@{/js/render.js}" defer></script>
+    <script th:src="@{/js/util.js}" defer></script>
+    <script th:src="@{/js/components/header.js}" defer></script>
+    <script th:src="@{/js/components/footer.js}" defer></script>
+    <script th:src="@{/js/components/patientRows.js}" defer></script>
+    <script th:src="@{/js/components/patientServices.js}" defer></script>
+    <script th:src="@{/js/components/doctorDashboard.js}" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="wrapper">
+        <!-- Header Component Placeholder -->
+        <div id="header"><h1>Header</h1></div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+          <section class="searchSection">
+            <input
+              class="searchBar"
+              type="text"
+              id="searchBar"
+              placeholder="search by doctor name"
+            />
+            <!-- Filter section -->
+            <button>Today's Appointments</button>
+            <!-- Date input for selecting other dates -->
+            <input class="dateInput" type="date" />
+          </section>
+
+          <!-- Patient records table -->
+          <table id="patientTable">
+            <thead>
+              <tr>
+                <th scope="col">Patient ID</th>
+                <th scope="col">Name</th>
+                <th scope="col">Phone</th>
+                <th scope="col">Email</th>
+                <th scope="col">Prescription</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1</th>
+                <th scope="row">1</th>
+                <th scope="row">1</th>
+                <th scope="row">1</th>
+                <th scope="row">
+                  <buton class="prescriptionBtn">📋</buton>
+                </th>
+              </tr>
+            </tbody>
+          </table>
+        </main>
+
+        <!-- Footer Component Placeholder -->
+        <div id="footer"><h1>Footer</h1></div>
+      </div>
+    </div>
+
+    <div id="modal" class="modal">
+      <span id="closeModal" class="close">&times;</span>
+      <div id="modal-body"></div>
+    </div>
+
+    <script type="module" src="../js/services/adminDashboard.js" defer></script>
+    <script type="module" src="../js/components/doctorCard.js" defer></script>
+  </body>
+</html>

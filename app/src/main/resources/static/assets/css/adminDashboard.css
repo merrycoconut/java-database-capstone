@@ -1,0 +1,47 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: Arial, sans-serif;
+}
+
+.wrapper {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.main-content {
+  flex: 1;
+  background-image: url("../images/background-img.jpg");
+  background-position: right bottom 80%;
+}
+
+.main-content input,
+select {
+  font-size: 1.5rem;
+  padding: 10px;
+  margin: 1rem;
+  border-radius: 5px;
+}
+
+.addDoctorBtn,
+.searchBtn {
+  font-size: 1.5rem;
+  padding: 10px;
+  border-radius: 10px;
+  background-color: darkcyan;
+  color: white;
+}
+
+.addDoctorBtn:hover,
+.searchBtn:hover {
+  background-color: white;
+  color: darkcyan;
+}
