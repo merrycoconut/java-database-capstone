@@ -91,6 +91,26 @@ h2 {
   color: #000;
 }
 
-#header #footer {
+#header {
   display: flex;
+}
+
+.footer-nav {
+  display: flex;
+  justify-content: space-around;
+  padding: 2rem;
+}
+
+.footer-col > li {
+  list-style: none;
+  padding: 10px;
+}
+
+.icon-col {
+  align-self: center;
+}
+
+.column-header {
+  font-size: 1.2rem;
+  font-weight: 600;
 }
