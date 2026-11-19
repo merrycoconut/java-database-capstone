@@ -21,11 +21,11 @@
         <main class="main-content">
           <h2>Select Your Role</h2>
           <div class="role-buttons">
-            <button id="adminBtn" onclick="selectRole('Admin')">Admin</button>
-            <button id="patientBtn" onclick="selectRole('Patient')">
+            <button id="adminBtn" onclick="openModal('admin')">Admin</button>
+            <button id="patientBtn" onclick="selectRole('patient')">
               Patient
             </button>
-            <button id="doctorBtn" onclick="selectRole('Doctor')">
+            <button id="doctorBtn" onclick="openModal('doctor')">
               Doctor
             </button>
           </div>
@@ -36,10 +36,7 @@
       </div>
 
       <div id="modal" class="modal">
-        <span id="closeModal" class="close">&times;</span>
-        <div id="modal-body">
-          <!-- Dynamic content injected via JavaScript -->
-        </div>
+        <!-- Dynamic content injected via JavaScript -->
       </div>
     </div>
 
