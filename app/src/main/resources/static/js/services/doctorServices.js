@@ -1,4 +1,3 @@
-// TODO-1: handle token (e.g. send token to backend for authorization)
 // TODO-2: Verify endpoint paths & response shapes against Spring controller
 
 import { API_BASE_URL } from "../config/config.js";
@@ -14,21 +13,31 @@ export async function getDoctors() {
       method: "GET",
     });
 
+    const body = parseJson(response);
+
     if (!response.ok) {
-      return { success: false, message: [] };
+      return {
+        success: false,
+        data: [],
+        message: body.message || "Failed to get doctor. ",
+      };
     }
 
-    return { success: true, message: await response.json() };
+    return {
+      success: true,
+      data: body,
+      message: body.message || "Get doctor successfully. ",
+    };
   } catch (error) {
     console.error(error);
     return {
       success: false,
+      data: [],
       message: error.message || "Network error. Please try again. ",
     };
   }
 }
 
-// TODO-1
 export async function deleteDoctor(id, token) {
   const tokenCheckRes = tokenCheck(token);
 
@@ -39,22 +48,26 @@ export async function deleteDoctor(id, token) {
   try {
     const deleteDoctorAPI = `${DOCTOR_API}/${id}`;
     const response = await fetch(deleteDoctorAPI, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
       method: "DELETE",
     });
 
-    const data = await response.json().catch(() => ({}));
+    const body = await parseJson(response);
 
     if (!response.ok) {
       return {
         success: false,
         message:
-          data.message || `Failed to delete doctor (HTTP ${response.status}).`,
+          body.message || `Failed to delete doctor (HTTP ${response.status}).`,
       };
     }
 
     return {
       success: true,
-      message: data.message || "Doctor deleted successfully.",
+      data: body,
+      message: body.message || "Doctor deleted successfully.",
     };
   } catch (error) {
     console.error(error);
@@ -77,23 +90,27 @@ export async function addDoctor(doctor, token) {
     const addDoctorAPI = `${DOCTOR_API}/addnewdoctor`;
     const response = await fetch(addDoctorAPI, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify(doctor),
     });
 
-    const data = await response.json().catch(() => ({}));
+    const body = await parseJson(response);
 
     if (!response.ok) {
       return {
         success: false,
         message:
-          data.message || `Failed to add doctor (HTTP ${response.status}).`,
+          body.message || `Failed to add doctor (HTTP ${response.status}).`,
       };
     }
 
     return {
       success: true,
-      message: data.message || "Doctor added successfully. ",
+      data: body,
+      message: body.message || "Doctor added successfully. ",
     };
   } catch (error) {
     console.error(error);
@@ -125,11 +142,21 @@ export async function filterDoctors(name, time, specialty) {
       method: "GET",
     });
 
+    const body = await parseJson(response);
+
     if (!response.ok) {
-      return { success: false, message: [] };
+      return {
+        success: false,
+        data: [],
+        message: body.message || "Failed filter doctors. ",
+      };
     }
 
-    return { success: true, message: await response.json() };
+    return {
+      success: true,
+      data: body,
+      message: body.message || "Filter doctors successfully. ",
+    };
   } catch (error) {
     console.error(error);
     return {
@@ -152,4 +179,8 @@ function tokenCheck(token) {
   }
 
   return { success: true, message: "Token verified. " };
+}
+
+async function parseJson(data) {
+  return await data.json().catch(() => ({}));
 }
