@@ -34,9 +34,11 @@
               placeholder="search by doctor name"
             />
             <!-- Filter section -->
-            <button class="filter-btn">Today's Appointments</button>
+            <button id="todayButton" class="filter-btn">
+              Today's Appointments
+            </button>
             <!-- Date input for selecting other dates -->
-            <input class="date-input" type="date" />
+            <input id="datePicker" class="date-input" type="date" />
           </section>
 
           <!-- Patient records table -->
@@ -50,15 +52,15 @@
                 <th scope="col">Prescription</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody id="patientTableBody">
               <tr>
-                <th scope="row">1</th>
-                <th scope="row">1</th>
-                <th scope="row">1</th>
-                <th scope="row">1</th>
-                <th scope="row">
+                <td>1</td>
+                <td>1</td>
+                <td>1</td>
+                <td>1</td>
+                <td>
                   <buton class="prescription-btn">📋</buton>
-                </th>
+                </td>
               </tr>
             </tbody>
           </table>

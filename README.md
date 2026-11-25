@@ -112,3 +112,18 @@ app/src/main/resources
         This opens the MongoDB shell, allowing you to execute database commands.
 
 Note: type ```exit``` in terminal to exit from the MongoDB shell.
+
+
+
+NOTE:
+
+1. guard datePicker against null.
+
+2. TABLE_BODY (document.getElementById("patientTableBody"))  
+    Outside (top-level): Works with type="module" or defer, because HTML parsing finishes before the module executes. However, if the script is ever loaded synchronously in <head> (or imported in a test/page where the table is injected dynamically later), TABLE_BODY permanently evaluates to null.
+
+    
+    Inside DOMContentLoaded: Guaranteed the initial HTML is parsed, and looks it up only once.
+
+    
+    Inside loadAppointments(): Also safe even if the table is ever re-rendered dynamically (getElementById is practically instant).
