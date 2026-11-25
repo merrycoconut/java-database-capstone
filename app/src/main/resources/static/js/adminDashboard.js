@@ -1,6 +1,6 @@
 // TODO-1: correctly collect doctor object
 
-import { openModal } from "./components/modals.js";
+import { openModal, closeModal } from "./components/modals.js";
 import {
   getDoctors,
   filterDoctors,
@@ -80,11 +80,9 @@ export async function adminAddDoctor(event) {
     return;
   }
 
-  // If successful, closes the modal,
-  document.getElementById("modal").style.display = "none";
-  // reloads the page or doctor list
+  closeModal();
   alert("Add doctor successful! ");
-  loadDoctorCards();
+  loadDoctorCards(); // reloads the page or doctor list
 }
 
 function renderDoctorCards(data) {

@@ -1,19 +1,15 @@
-import { createElement } from "react";
+// TODO-1: how to display and collect availability time
 
 export function openModal(type) {
   // Finds #modal, #modal-body, and #closeModal.
   // Builds different HTML inside #modal-body depending on type:
-  // 'adminLogin' → inputs for username and password + a Login button.
-  // 'doctorLogin' → inputs for email and password + a Login button.
   // (Later, header.js also calls openModal for 'addDoctor', 'loginPatient', and 'signUpPatient', so using an if / else if or switch makes it easy to expand later.)
-  // Shows the modal (modal.style.display = "block" or "flex" — note index.css centers .modal with Flexbox, so "flex" centers it nicely).
-  // Wires #closeModal to hide the modal (modal.style.display = "none").
   // Attaches a click listener on the modal's submit button that calls window.adminLoginHandler() or window.doctorLoginHandler().
 
   let modalContent = "";
 
   // 'adminLogin' → inputs for username and password + a Login button.
-  if (type == "adminLogin") {
+  if (type === "adminLogin") {
     modalContent = `
         <span id="closeModal" class="close-modal">&times;</span>
         <h3>Admin Login</h3>
@@ -29,7 +25,7 @@ export function openModal(type) {
   }
 
   // 'doctorLogin' → inputs for email and password + a Login button.
-  if (type == "doctorLogin") {
+  if (type === "doctorLogin") {
     modalContent = `
         <span id="closeModal" class="close-modal">&times;</span>
         <h3>Doctor Login</h3>
@@ -46,9 +42,8 @@ export function openModal(type) {
   }
 
   // 'addDoctor' → inputs for doctor details + a submit button.
-  //   Name, specialty, email, password, mobile no., availability time.
-  // TODO: how to display and collect availability time
-  if (type == "addDoctor") {
+  // TODO-1
+  if (type === "addDoctor") {
     modalContent = `
         <span id="closeModal" class="close-modal">&times;</span>
         <h3>Add Doctor</h3>
@@ -87,4 +82,8 @@ export function openModal(type) {
   document.getElementById("closeModal").onclick = () => {
     document.getElementById("modal").style.display = "none";
   };
+}
+
+export function closeModal() {
+  document.getElementById("modal").style.display = "none"; // hide modal
 }

@@ -13,7 +13,7 @@ export async function getDoctors() {
       method: "GET",
     });
 
-    const body = parseJson(response);
+    const body = await parseJson(response);
 
     if (!response.ok) {
       return {
@@ -160,6 +160,7 @@ export async function filterDoctors(name, time, specialty) {
     console.error(error);
     return {
       success: false,
+      data: [],
       message: error.message || "Network error. Please try again. ",
     };
   }
