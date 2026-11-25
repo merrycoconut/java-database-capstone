@@ -45,6 +45,41 @@ export function openModal(type) {
         <button id="doctorLoginBtn" class="login-btn" type="submit onClick="doctorLoginHandler()"">Login</button>`;
   }
 
+  // 'addDoctor' → inputs for doctor details + a submit button.
+  //   Name, specialty, email, password, mobile no., availability time.
+  // TODO: how to display and collect availability time
+  if (type == "addDoctor") {
+    modalContent = `
+        <span id="closeModal" class="close-modal">&times;</span>
+        <h3>Add Doctor</h3>
+        <section class="input-section">
+            <label for="name"> Name</label>
+            <input id="name" type="text" />
+        </section>        
+        <section class="input-section">
+            <label for="email"> Email</label>
+            <input id="email" type="email" />
+        </section>
+        <section class="input-section">
+            <label for="password"> Password</label>
+            <input id="password" type="password" />
+        </section>
+        <section class="input-section">
+            <label for="specialty"> Specialty</label>
+            <input id="specialty" type="text" />
+        </section>  
+        <section class="input-section">
+            <label for="mobile"> Mobile number</label>
+            <input id="mobile" type="tel" />
+        </section>  
+        <section class="input-section">
+            <label for="availability"> Availability time</label>
+            <input id="availability" type="text" />
+        </section>  
+
+        <button id="doctorLoginBtn" class="login-btn" type="submit onClick="adminAddDoctor()"">Login</button>`;
+  }
+
   document.getElementById("modal-body").innerHTML = modalContent;
   document.getElementById("modal").style.display = "flex"; // show modal
 
@@ -52,5 +87,4 @@ export function openModal(type) {
   document.getElementById("closeModal").onclick = () => {
     document.getElementById("modal").style.display = "none";
   };
-
 }

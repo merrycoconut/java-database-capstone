@@ -78,7 +78,6 @@ export async function deleteDoctor(id, token) {
   }
 }
 
-// TODO-1
 export async function addDoctor(doctor, token) {
   const tokenCheckRes = tokenCheck(token);
 
