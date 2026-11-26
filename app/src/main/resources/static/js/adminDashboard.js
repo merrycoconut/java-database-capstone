@@ -6,7 +6,8 @@ import {
   filterDoctors,
   addDoctor,
 } from "./services/doctorServices.js";
-import { createDoctorCard } from "./components/doctorCard.js";
+import { tokenCheck } from "./util.js";
+import { renderDoctorCards, renderErrorMsg } from "./render.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   // Load Doctor Cards on Page Load
@@ -31,15 +32,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Fetch all doctors and display them in the dashboard.
 async function loadDoctorCards() {
-  const res = await getDoctors();
+  try {
+    const res = await getDoctors();
 
-  if (!res.success) {
-    console.log(res.message);
-    renderNotFound();
-    return;
+    if (!res.success) {
+      renderErrorMsg("Failed to load doctors. ");
+      return;
+    }
+
+    renderDoctorCards(res.data);
+  } catch (error) {
+    console.error(error);
+    renderErrorMsg("Something went wrong. Please try again in a few moments.");
   }
-
-  renderDoctorCards(res.data);
 }
 
 // Filter doctors
@@ -49,14 +54,19 @@ async function filterDoctorsOnChange() {
   const time = document.getElementById("filterTime")?.value || null;
   const specialty = document.getElementById("filterSpecialty")?.value || null;
 
-  // It iterates through the list passed doctors and display the cards.
-
-  const res = await filterDoctors(name, time, specialty);
-  if (!res.success) {
-    renderNotFound();
-    return;
+  try {
+    const res = await filterDoctors(name, time, specialty);
+    if (!res.success) {
+      renderErrorMsg(
+        "Failed to load doctor. Please check your input and filter. ",
+      );
+      return;
+    }
+    renderDoctorCards(res.data);
+  } catch (error) {
+    console.error(error);
+    renderErrorMsg("Something went wrong. Please try again in a few moments.");
   }
-  renderDoctorCards(res.data);
 }
 
 export async function adminAddDoctor(event) {
@@ -65,43 +75,24 @@ export async function adminAddDoctor(event) {
 
   // Verifies that a valid login token exists (to authenticate the admin).
   const token = localStorage.getItem("token");
-
-  if (!token) {
-    alert("Session expired or invalid login. Please log in again.");
-    window.location.href = "/";
+  if (!tokenCheck(token).success) {
     return;
   }
 
-  // Send a POST request using saveDoctor() from './services/doctorServices.js'
-  const res = await addDoctor(doctor, token);
+  try {
+    // Send a POST request using saveDoctor() from './services/doctorServices.js'
+    const res = await addDoctor(doctor, token);
 
-  if (!res.success) {
-    alert(res.message);
-    return;
+    if (!res.success) {
+      renderErrorMsg("Failed to add doctor. Please check your input. ");
+      return;
+    }
+
+    closeModal();
+    alert("Add doctor successfully! ");
+    loadDoctorCards(); // reloads the page or doctor list
+  } catch (error) {
+    console.error(error);
+    renderErrorMsg("Something went wrong. Please try again in a few moments.");
   }
-
-  closeModal();
-  alert("Add doctor successful! ");
-  loadDoctorCards(); // reloads the page or doctor list
-}
-
-function renderDoctorCards(data) {
-  // Clears existing content.
-  const contentDiv = document.getElementById("content");
-  contentDiv.innerHTML = "";
-
-  if (!data) {
-    renderNotFound();
-    return;
-  }
-
-  // Iterates through results and injects
-  for (let doctor of data) {
-    contentDiv.appendChild(createDoctorCard(doctor));
-  }
-}
-
-function renderNotFound() {
-  const contentDiv = document.getElementById("content");
-  contentDiv.innerHTML = "<p>No doctors found</p>";
 }

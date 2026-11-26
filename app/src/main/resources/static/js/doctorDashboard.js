@@ -1,5 +1,6 @@
 import { getAllAppointments } from "./services/appointmentRecordService.js";
 import { createPatientRow } from "./components/patientRows.js";
+import { tokenCheck } from "./util.js";
 
 let patientName = null;
 let selectedDate = getTodayDate();
@@ -45,10 +46,7 @@ async function loadAppointments() {
   }
 
   const token = localStorage.getItem("token");
-  if (!token) {
-    localStorage.removeItem("userRole");
-    alert("Session expired or invalid login. Please log in again.");
-    window.location.href = "/";
+  if (!tokenCheck(token).success) {
     return;
   }
 
@@ -62,7 +60,7 @@ async function loadAppointments() {
     if (!response.success) {
       renderMessageRow(
         tableBody,
-        response?.message || "Failed to load appointments.",
+        "Failed to load appointments. Please check your input.",
       );
       return;
     }
@@ -82,7 +80,7 @@ async function loadAppointments() {
     console.error(error);
     renderMessageRow(
       tableBody,
-      `${error.name}: ${error.message || "Failed loading appointments. "}`,
+      "Something went wrong. Please try again in a few moments.",
     );
   }
 }

@@ -1,6 +1,7 @@
 // TODO-2: Verify endpoint paths & response shapes against Spring controller
 
 import { API_BASE_URL } from "../config/config.js";
+import { tokenCheck, parseJson } from "../util.js";
 
 const DOCTOR_API = API_BASE_URL + "/doctor";
 
@@ -33,7 +34,9 @@ export async function getDoctors() {
     return {
       success: false,
       data: [],
-      message: error.message || "Network error. Please try again. ",
+      message:
+        error.message ||
+        "Something went wrong. Please try again in a few moments. ",
     };
   }
 }
@@ -67,13 +70,15 @@ export async function deleteDoctor(id, token) {
     return {
       success: true,
       data: body,
-      message: body.message || "Doctor deleted successfully.",
+      message: body.message || "Deleted doctor successfully.",
     };
   } catch (error) {
     console.error(error);
     return {
       success: false,
-      message: error.message || "Network error. Please try again. ",
+      message:
+        error.message ||
+        "Something went wrong. Please try again in a few moments",
     };
   }
 }
@@ -109,14 +114,16 @@ export async function addDoctor(doctor, token) {
     return {
       success: true,
       data: body,
-      message: body.message || "Doctor added successfully. ",
+      message: body.message || "Add doctor successfully. ",
     };
   } catch (error) {
     console.error(error);
 
     return {
       success: false,
-      message: error.message || "Network error. Please try again. ",
+      message:
+        error.message ||
+        "Something went wrong. Please try again in a few moments",
     };
   }
 }
@@ -161,26 +168,9 @@ export async function filterDoctors(name, time, specialty) {
     return {
       success: false,
       data: [],
-      message: error.message || "Network error. Please try again. ",
+      message:
+        error.message ||
+        "Something went wrong. Please try again in a few moments",
     };
   }
-}
-
-function tokenCheck(token) {
-  if (!token) {
-    // Redirect to login or show public view
-    localStorage.removeItem("userRole");
-    alert("Session expired or invalid login. Please log in again.");
-    window.location.href = "/";
-    return {
-      success: false,
-      message: "Session expired or invalid login. ",
-    };
-  }
-
-  return { success: true, message: "Token verified. " };
-}
-
-async function parseJson(data) {
-  return await data.json().catch(() => ({}));
 }

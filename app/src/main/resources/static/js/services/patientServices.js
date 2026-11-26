@@ -1,4 +1,5 @@
 import { API_BASE_URL } from "../config/config.js";
+import { tokenCheck, parseJson } from "../util.js";
 
 const PATIENT_API = API_BASE_URL + "/patient";
 
@@ -30,7 +31,9 @@ export async function patientSignup(data) {
     console.error(error);
     return {
       success: false,
-      message: error.message || "Network error. Please try again. ",
+      message:
+        error.message ||
+        "Something went wrong. Please try again in a few moments. ",
     };
   }
 }
@@ -59,7 +62,9 @@ export async function patientLogin(data) {
     console.error(error);
     return {
       success: false,
-      message: error.message || "Network error. Please try again. ",
+      message:
+        error.message ||
+        "Something went wrong. Please try again in a few moments. ",
     };
   }
 }
@@ -97,7 +102,9 @@ export async function getPatientData(token) {
     return {
       success: false,
       data: null,
-      message: `${error.name}: ${error.message}`,
+      message:
+        `${error.name}: ${error.message}` ||
+        "Something went wrong. Please try again in a few moments. ",
     };
   }
 }
@@ -143,7 +150,9 @@ export async function getPatientAppointments(id, token, user) {
     return {
       success: false,
       data: null,
-      message: `${error.name}: ${error.message}`,
+      message:
+        `${error.name}: ${error.message}` ||
+        "Something went wrong. Please try again in a few moments. ",
     };
   }
 }
@@ -185,26 +194,9 @@ export async function filterAppointments(condition, name, token) {
     return {
       success: false,
       data: [],
-      message: `${error.name}: ${error.message}`,
+      message:
+        `${error.name}: ${error.message}` ||
+        "Something went wrong. Please try again in a few moments. ",
     };
   }
-}
-
-function tokenCheck(token) {
-  if (!token) {
-    // Redirect to login or show public view
-    localStorage.removeItem("userRole");
-    alert("Session expired or invalid login. Please log in again.");
-    window.location.href = "/";
-    return {
-      success: false,
-      message: "Session expired or invalid login. ",
-    };
-  }
-
-  return { success: true, message: "Token verified. " };
-}
-
-async function parseJson(data) {
-  return await data.json().catch(() => ({}));
 }

@@ -34,6 +34,11 @@ export async function getAllAppointments(selectedDate, patientName, token) {
     };
   } catch (error) {
     console.error(error);
-    return { success: false, message: error.message || "Network error. " };
+    return {
+      success: false,
+      message:
+        error.message ||
+        "Something went wrong. Please try again in a few moments. ",
+    };
   }
 }

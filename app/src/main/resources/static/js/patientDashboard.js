@@ -1,10 +1,10 @@
 // TODO-1: Store JWT token in localStorage
 // TODO-2: Redirects user to loggedPatientDashboard.html
 
-import { createDoctorCard } from "./components/doctorCard.js";
 import { closeModal, openModal } from "./components/modals.js";
 import { getDoctors, filterDoctors } from "./services/doctorServices.js";
 import { patientSignup, patientLogin } from "./services/patientServices.js";
+import { renderDoctorCards, renderErrorMsg } from "./render.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   loadDoctorCards();
@@ -31,16 +31,17 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 async function loadDoctorCards() {
-  const doctors = await getDoctors();
+  try {
+    const doctors = await getDoctors();
+    if (!doctors) {
+      renderErrorMsg("Failed to load doctors. Please check your input. ");
+      return;
+    }
 
-  const contentDiv = document.getElementById("content");
-  if (contentDiv) {
-    contentDiv.innerHTML = "";
-  }
-
-  for (let doctor of doctors) {
-    const doctorCard = createDoctorCard(doctor);
-    contentDiv.appendChild(doctorCard);
+    renderDoctorCards(doctors);
+  } catch (error) {
+    console.error(error);
+    renderErrorMsg("Something went wrong. Please try again in a few moments.");
   }
 }
 
@@ -50,49 +51,20 @@ async function filterDoctorsOnChange() {
   const time = document.getElementById("filterTime")?.value || null;
   const specialty = document.getElementById("filterSpecialty")?.value || null;
 
-  const contentDiv = document.getElementById("content");
-
   try {
     const response = await filterDoctors(name, time, specialty);
 
     // if response failed
     if (!response.success) {
-      contentDiv.appendChild(
-        renderMsg(response.message || "Failed filter doctors. "),
-      );
+      renderErrorMsg("Failed to load doctors. Please check your input. ");
       return;
     }
 
     renderDoctorCards(response.data);
   } catch (error) {
     console.error(error);
-    contentDiv.innerHTML = "";
-    contentDiv.appendChild(renderMsg(error.message || "Network error. "));
+    renderErrorMsg("Something went wrong. Please try again in a few moments.");
   }
-}
-
-function renderDoctorCards(data) {
-  // Clears existing content.
-  const contentDiv = document.getElementById("content");
-  contentDiv.innerHTML = "";
-
-  if (!Array.isArray(data) || data.length === 0) {
-    contentDiv.appendChild(
-      renderMsg("No doctors found with the given filters."),
-    );
-    return;
-  }
-
-  // Iterates through results and injects
-  for (let doctor of data) {
-    contentDiv.appendChild(createDoctorCard(doctor));
-  }
-}
-
-function renderMsg(message) {
-  const p = document.createElement("p");
-  p.textContent = message;
-  return p;
 }
 
 async function signupPatient(event) {
@@ -106,7 +78,7 @@ async function signupPatient(event) {
     const response = await patientSignup(formData);
 
     if (!response.success) {
-      alert(response.message || "Failed sign up patient. ");
+      renderErrorModalMsg("patientSignUpBtn", "Failed sign up patient. ");
       return;
     }
 
@@ -116,8 +88,9 @@ async function signupPatient(event) {
     openModal("patientLogin"); // open login modal
   } catch (error) {
     console.error(error);
-    alert(
-      `${error.name}: ${error.message}` || "Network error. Please try again. ",
+    renderErrorModalMsg(
+      "patientSignUpBtn",
+      "Something went wrong. Please try again in a few moments.",
     );
   }
 }
@@ -132,7 +105,7 @@ async function loginPatient(event) {
     const response = await patientLogin(formData);
 
     if (!response.success) {
-      alert("Failed login patient. ");
+      renderErrorModalMsg("patientLoginBtn", "Failed login patient. ");
       return;
     }
 
@@ -141,6 +114,16 @@ async function loginPatient(event) {
     // TODO-2
   } catch (error) {
     console.error(error);
-    alert("Network error. Please try again. ");
+    renderErrorModalMsg(
+      "patientLoginBtn",
+      "Something went wrong. Please try again in a few moments.",
+    );
   }
+}
+
+function renderErrorModalMsg(ele, msg) {
+  const btn = document.getElementById(ele);
+  const p = document.createElement("p");
+  p.textContent = msg;
+  btn.before(p);
 }
