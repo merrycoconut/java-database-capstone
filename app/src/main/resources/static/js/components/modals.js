@@ -124,7 +124,7 @@ export function openModal(type) {
             <input id="availability" type="text" />
         </section>  
 
-        <button id="doctorSignUpBtn" class="login-sign-btn" type="submit" onClick="adminAddDoctor()">Login</button>`;
+        <button id="doctorSignUpBtn" class="btn" type="submit" onClick="adminAddDoctor()">Login</button>`;
   }
 
   document.getElementById("modal-body").innerHTML = modalContent;
