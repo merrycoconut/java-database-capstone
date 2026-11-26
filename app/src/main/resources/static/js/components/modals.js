@@ -3,10 +3,45 @@
 export function openModal(type) {
   // Finds #modal, #modal-body, and #closeModal.
   // Builds different HTML inside #modal-body depending on type:
-  // (Later, header.js also calls openModal for 'addDoctor', 'loginPatient', and 'signUpPatient', so using an if / else if or switch makes it easy to expand later.)
+  // (Later, header.js also calls openModal for 'addDoctor', so using an if / else if or switch makes it easy to expand later.)
   // Attaches a click listener on the modal's submit button that calls window.adminLoginHandler() or window.doctorLoginHandler().
 
   let modalContent = "";
+
+  // 'signUpPatient' → inputs for patient details + Sign up button.
+  if (type === "signUpPatient") {
+    modalContent = `
+        <span id="closeModal" class="close-modal">&times;</span>
+        <h3>Patient Sign Up</h3>
+        <section class="input-section">
+            <label for="name"> Name</label>
+            <input id="name" type="text" />
+        </section>
+        <section class="input-section">
+            <label for="email"> Email</label>
+            <input id="email" type="email" />
+        </section>
+        <section class="input-section">
+            <label for="password"> Password</label>
+            <input id="password" type="password" />
+        </section>
+        <section class="input-section">
+            <label for="mobile"> Mobile number</label>
+            <input id="mobile" type="tel" />
+        </section>
+        <section class="input-section">
+            <label for="address"> Address</label>
+            <input id="address" type="text" />
+        </section>
+        <button
+        id="patientSignUpBtn"
+        class="login-sign-btn"
+        type="submit"
+        onClick="signupPatient()"
+        >
+        Sign up
+        </button>`;
+  }
 
   // 'adminLogin' → inputs for username and password + a Login button.
   if (type === "adminLogin") {
@@ -21,7 +56,7 @@ export function openModal(type) {
             <label for="password"> Password</label>
             <input id="password" type="password" />
         </section>
-        <button id="adminLoginBtn" class="login-btn" type="submit" onClick="adminLoginHandler()" >Login</button>`;
+        <button id="adminLoginBtn" class="login-sign-btn" type="submit" onClick="adminLoginHandler()" >Login</button>`;
   }
 
   // 'doctorLogin' → inputs for email and password + a Login button.
@@ -38,7 +73,24 @@ export function openModal(type) {
             <input id="password" type="password" />
         </section>
 
-        <button id="doctorLoginBtn" class="login-btn" type="submit onClick="doctorLoginHandler()"">Login</button>`;
+        <button id="doctorLoginBtn" class="login-sign-btn" type="submit" onClick="doctorLoginHandler()">Login</button>`;
+  }
+
+  // 'patientLogin' → inputs for email and password + a Login button.
+  if (type === "patientLogin") {
+    modalContent = `
+        <span id="closeModal" class="close-modal">&times;</span>
+        <h3>Patient Login</h3>
+        <section class="input-section">
+            <label for="email"> Email</label>
+            <input id="email" type="email" />
+        </section>
+        <section class="input-section">
+            <label for="password"> Password</label>
+            <input id="password" type="password" />
+        </section>
+
+        <button id="patientLoginBtn" class="login-sign-btn" type="submit" onClick="patientLoginHandler()">Login</button>`;
   }
 
   // 'addDoctor' → inputs for doctor details + a submit button.
@@ -72,7 +124,7 @@ export function openModal(type) {
             <input id="availability" type="text" />
         </section>  
 
-        <button id="doctorLoginBtn" class="login-btn" type="submit onClick="adminAddDoctor()"">Login</button>`;
+        <button id="doctorSignUpBtn" class="login-sign-btn" type="submit" onClick="adminAddDoctor()">Login</button>`;
   }
 
   document.getElementById("modal-body").innerHTML = modalContent;
@@ -80,7 +132,7 @@ export function openModal(type) {
 
   // When closeModal onClick, hide modal
   document.getElementById("closeModal").onclick = () => {
-    document.getElementById("modal").style.display = "none";
+    closeModal();
   };
 }
 

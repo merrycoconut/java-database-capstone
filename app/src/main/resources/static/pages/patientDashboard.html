@@ -33,11 +33,13 @@
             <!-- The dropdowns allow filtering doctors by time availability (AM/PM) and specialty. -->
             <div class="filter-wrapper">
               <select class="filter-select" id="filterTime">
-                <option>AM</option>
-                <option>PM</option>
+                <option value="">Filter by Times</option>
+                <option value="am">AM</option>
+                <option value="pm">PM</option>
               </select>
               <select class="filter-select" id="filterSpecialty">
-                <option>Filter by Specialty</option>>
+                <option value="">Filter by Specialty</option>
+                <option value="">Other options tbd</option>
               </select>
             </div>
           </section>
@@ -45,14 +47,13 @@
           <!-- Dynamically rendered doctor cards -->
           <div id="content" class="content">
             <div class="doctor-card">
-                <div class="card-content">
-                    <p class="card-title">Dr. Emily Adams</p>
-                    <p> Specialization: <span>Cardio</span></p>
-                    <p> Email: <span>Cardio@gmail.com</span></p>
-                    <p> Avaliable: <span>09:00-10:00</span></p>
-                </div>
-                <button >Book Now</button>
-
+              <div class="card-content">
+                <p class="card-title">Dr. Emily Adams</p>
+                <p>Specialization: <span>Cardio</span></p>
+                <p>Email: <span>Cardio@gmail.com</span></p>
+                <p>Avaliable: <span>09:00-10:00</span></p>
+              </div>
+              <button>Book Now</button>
             </div>
           </div>
         </main>
@@ -63,13 +64,10 @@
     </div>
 
     <div id="modal" class="modal">
-      <div class="modal-content">
-        <span class="close" id="closeModal">&times;</span>
-        <div id="modal-body"></div>
-      </div>
+      <div id="modal-body" class="modal-body"></div>
     </div>
 
     <script type="module" src="../js/patientDashboard.js" defer></script>
-    <body onload="renderContent()">
+    <!-- <body onload="renderContent()"> -->
   </body>
 </html>

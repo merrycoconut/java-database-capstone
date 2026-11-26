@@ -38,6 +38,9 @@ export async function patientSignup(data) {
 export async function patientLogin(data) {
   try {
     const response = await fetch(`${PATIENT_API}/login`, {
+      headers: {
+        "Content-Type": "application/json",
+      },
       method: "POST",
       body: JSON.stringify(data),
     });
