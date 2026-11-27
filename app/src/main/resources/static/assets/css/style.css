@@ -74,6 +74,22 @@ body {
   color: #000;
 }
 
+/* search bar */
+.search-bar {
+  border: 1px solid gray;
+  font-size: 1.3rem;
+  padding: 1rem;
+  border-radius: 5px;
+}
+
+/* drop-down list */
+.drop-down {
+  border: 1px solid gray;
+  font-size: 1.3rem;
+  padding: 1rem;
+  border-radius: 5px;
+}
+
 /* buttons */
 .btn {
   font-size: 1.2rem;

@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Doctor Dashboard</title>
-
-    <link rel="stylesheet" href="../../static/assets/css/doctorDashboard.css" />
     <link rel="stylesheet" href="../../static/assets/css/style.css" />
+    <link rel="stylesheet" href="../../static/assets/css/doctorDashboard.css" />
+
     <!-- <link rel="stylesheet" th:href="@{/assets/css/adminDashboard.css}" /> -->
     <!-- <link rel="stylesheet" th:href="@{/assets/css/doctorDashboard.css}" /> -->
     <!-- <link rel="stylesheet" th:href="@{/assets/css/style.css}" /> -->
@@ -26,34 +26,36 @@
 
         <!-- Main Content Area -->
         <main class="main-content">
-          <section class="search-section">
+          <section class="filter-section">
             <input
               class="search-bar"
               type="text"
               id="searchBar"
-              placeholder="search by doctor name"
+              placeholder="Search by doctor name"
             />
             <!-- Filter section -->
-            <button id="todayButton" class="filter-btn">
-              Today's Appointments
-            </button>
-            <!-- Date input for selecting other dates -->
-            <input id="datePicker" class="date-input" type="date" />
+            <section class="date-filter-section">
+              <button id="todayButton" class="btn today-btn">
+                Today's Appointments
+              </button>
+              <input id="datePicker" class="date-picker" type="date" />
+            </section>
           </section>
 
-          <!-- Patient records table -->
           <table id="patientTable" class="patient-table">
             <thead>
               <tr>
                 <th scope="col">Patient ID</th>
                 <th scope="col">Name</th>
+                <th scope="col">Appointment Date</th>
+                <th scope="col">Appointment Time</th>
                 <th scope="col">Phone</th>
-                <th scope="col">Email</th>
                 <th scope="col">Prescription</th>
               </tr>
             </thead>
             <tbody id="patientTableBody">
               <tr>
+                <td>1</td>
                 <td>1</td>
                 <td>1</td>
                 <td>1</td>
