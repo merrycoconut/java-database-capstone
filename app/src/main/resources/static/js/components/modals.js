@@ -2,7 +2,6 @@
 
 export function openModal(type) {
   // Attaches a click listener on the modal's submit button that calls window.adminLoginHandler() or window.doctorLoginHandler().
-
   let modalContent = "";
 
   // 'signUpPatient' → inputs for patient details + Sign up button.
