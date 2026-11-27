@@ -4,7 +4,7 @@
 import { closeModal, openModal } from "./components/modals.js";
 import { getDoctors, filterDoctors } from "./services/doctorServices.js";
 import { patientSignup, patientLogin } from "./services/patientServices.js";
-import { renderDoctorCards, renderErrorMsg } from "./render.js";
+import { renderDoctorCards, renderErrorMsg, renderAfterEleErrorMsg } from "./render.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   loadDoctorCards();
@@ -78,7 +78,7 @@ async function signupPatient(event) {
     const response = await patientSignup(formData);
 
     if (!response.success) {
-      renderErrorModalMsg("patientSignUpBtn", "Failed sign up patient. ");
+      renderAfterEleErrorMsg("patientSignUpBtn", "Failed sign up patient. ");
       return;
     }
 
@@ -88,7 +88,7 @@ async function signupPatient(event) {
     openModal("patientLogin"); // open login modal
   } catch (error) {
     console.error(error);
-    renderErrorModalMsg(
+    renderAfterEleErrorMsg(
       "patientSignUpBtn",
       "Something went wrong. Please try again in a few moments.",
     );
@@ -105,7 +105,7 @@ async function loginPatient(event) {
     const response = await patientLogin(formData);
 
     if (!response.success) {
-      renderErrorModalMsg("patientLoginBtn", "Failed login patient. ");
+      renderAfterEleErrorMsg("patientLoginBtn", "Failed login patient. ");
       return;
     }
 
@@ -114,16 +114,11 @@ async function loginPatient(event) {
     // TODO-2
   } catch (error) {
     console.error(error);
-    renderErrorModalMsg(
+    renderAfterEleErrorMsg(
       "patientLoginBtn",
       "Something went wrong. Please try again in a few moments.",
     );
   }
 }
 
-function renderErrorModalMsg(ele, msg) {
-  const btn = document.getElementById(ele);
-  const p = document.createElement("p");
-  p.textContent = msg;
-  btn.before(p);
-}
+

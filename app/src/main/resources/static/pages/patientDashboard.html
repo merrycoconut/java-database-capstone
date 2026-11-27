@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Patient Dashboard</title>
     <link rel="stylesheet" href="../assets/css/style.css" />
-    <link rel="stylesheet" href="../../static/assets/css/doctorDashboard.css" />
+    <link rel="stylesheet" href="../../static/assets/css/adminDashboard.css" />
     <link rel="stylesheet" href="../assets/css/patientDashboard.css" />
     <script src="../js/render.js" defer></script>
     <script src="../js/util.js" defer></script>
@@ -21,27 +21,29 @@
 
         <!-- Main Content Area -->
         <main class="main-content">
-          <section class="search-section">
+          <section class="filter-section">
             <input
               type="text"
               id="searchBar"
               class="search-bar"
-              placeholder="Search Bar for custom output"
+              placeholder="Search by doctor name"
             />
 
-            <!-- Filter section -->
-            <!-- The dropdowns allow filtering doctors by time availability (AM/PM) and specialty. -->
-            <div class="filter-wrapper">
-              <select class="filter-select" id="filterTime">
-                <option value="">Filter by Times</option>
+            <section class="drop-down-section">
+              <select class="drop-down" name="filterTime" id="filterTime">
+                <option value="">Filtering by time</option>
                 <option value="am">AM</option>
                 <option value="pm">PM</option>
               </select>
-              <select class="filter-select" id="filterSpecialty">
-                <option value="">Filter by Specialty</option>
-                <option value="">Other options tbd</option>
+              <select
+                class="drop-down"
+                name="filterSpecialty"
+                id="filterSpecialty"
+              >
+                <option value="">Filtering by specialty</option>
+                <option value="">To be filled</option>
               </select>
-            </div>
+            </section>
           </section>
 
           <!-- Dynamically rendered doctor cards -->
@@ -53,7 +55,14 @@
                 <p>Email: <span>Cardio@gmail.com</span></p>
                 <p>Avaliable: <span>09:00-10:00</span></p>
               </div>
-              <button>Book Now</button>
+              <div class="card-actions">
+                <button
+                  onClick="openModal(bookAppointment)"
+                  class="btn book-btn"
+                >
+                  Book Now
+                </button>
+              </div>
             </div>
           </div>
         </main>

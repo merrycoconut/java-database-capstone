@@ -23,6 +23,38 @@ body {
   background-position: right bottom 80%;
 }
 
+/* search bar */
+input {
+  padding: 1rem;
+  border: 1px solid gray;
+  border-radius: 5px;
+  font-size: 1.2rem;
+}
+
+/* drop-down list */
+.drop-down {
+  border: 1px solid gray;
+  font-size: 1.2rem;
+  padding: 1rem;
+  border-radius: 5px;
+}
+
+/* buttons */
+.btn {
+  font-size: 1.2rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid darkcyan;
+  border-radius: 10px;
+  background-color: darkcyan;
+  color: white;
+}
+
+.btn:hover {
+  border: 2px solid darkcyan;
+  background-color: white;
+  color: darkcyan;
+}
+
 /* modal */
 .modal {
   display: none; /*Hidden by default */
@@ -48,7 +80,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
 }
 
 .input-section {
@@ -57,8 +89,12 @@ body {
   gap: 1rem;
 }
 
-.input-section > input {
-  padding: 10px;
+.input-section > label {
+  font-size: 1rem;
+}
+
+.modal-btn {
+  padding: 1rem;
 }
 
 .close-modal {
@@ -72,36 +108,4 @@ body {
 
 .close-modal:hover {
   color: #000;
-}
-
-/* search bar */
-.search-bar {
-  border: 1px solid gray;
-  font-size: 1.3rem;
-  padding: 1rem;
-  border-radius: 5px;
-}
-
-/* drop-down list */
-.drop-down {
-  border: 1px solid gray;
-  font-size: 1.3rem;
-  padding: 1rem;
-  border-radius: 5px;
-}
-
-/* buttons */
-.btn {
-  font-size: 1.2rem;
-  padding: 0.5rem 1rem;
-  border: 1px solid darkcyan;
-  border-radius: 10px;
-  background-color: darkcyan;
-  color: white;
-}
-
-.btn:hover {
-  border: 2px solid darkcyan;
-  background-color: white;
-  color: darkcyan;
 }

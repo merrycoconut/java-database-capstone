@@ -1,14 +1,16 @@
 // TODO-1: display availability. Note: you can join an array with join(", ") to display multiple times)
-// TODO-2: finish the delete button
+// TODO-2: use input to render modal
+import { getPatientData } from "../services/patientServices.js";
+import { deleteDoctor } from "../services/doctorServices.js";
+import { renderAfterEleErrorMsg } from "../render.js";
+
 export function createDoctorCard(doctor) {
-  // Create doctor card div.
   const cardDiv = document.createElement("div");
   cardDiv.classList.add("doctor-card");
 
   // Fetch the User’s Role
   const role = localStorage.getItem("userRole");
 
-  // Create Doctor Info Section
   const contentDiv = document.createElement("div");
   contentDiv.classList.add("card-content");
 
@@ -34,43 +36,77 @@ export function createDoctorCard(doctor) {
   // Create Button Container
   const actionsDiv = document.createElement("div");
   actionsDiv.classList.add("card-actions");
+  let btn;
 
   // Conditionally Add Buttons Based on Role
   if (role === "admin") {
-    // Add a delete button only for admins.
-    const removeBtn = document.createElement("button");
-    removeBtn.textContent = "Delete";
-    // TODO-2
-    removeBtn.addEventListener("click", async () => {
-      // 1. Confirm deletion
-      let isDelete = confirm("Are you sure you want to delete this doctor"); // return true or false
-      // 2. Get token from localStorage
-      const token = localStorage.getItem("token");
-      // 3. Call API to delete
-      // 4. On success: remove the card from the DOM
-
-    });
+    btn = createDeleteBtn(doctor);
   } else if (role === "patient") {
-    // Patient (not logged in)
-    const bookNow = document.createElement("button");
-    bookNow.textContent = "Book Now";
-    bookNow.addEventListener("click", () => {
+    btn = createBookBtn(() => {
       alert("Patient needs to login first.");
     });
   } else if (role === "loggedPatient") {
-    // Patient (logged)
-    const bookNow = document.createElement("button");
-    bookNow.textContent = "Book Now";
-    bookNow.addEventListener("click", async (e) => {
+    btn = createBookBtn(async (e) => {
       const token = localStorage.getItem("token");
       const patientData = await getPatientData(token);
       showBookingOverlay(e, doctor, patientData);
     });
   }
 
-  // Add card content and card buttons to card
+  actionsDiv.appendChild(btn);
   card.appendChild(infoDiv);
   card.appendChild(actionsDiv);
 
   return card;
+}
+
+function createDeleteBtn(doctor) {
+  const deleteBtn = document.createElement("button");
+  deleteBtn.classList.add("btn");
+  deleteBtn.classList.add("delete-btn");
+  deleteBtn.textContent = "Delete";
+
+  deleteBtn.addEventListener("click", async () => {
+    const isDelete = confirm("Are you sure you want to delete this doctor"); // return true or false
+    if (!isDelete) {
+      return;
+    }
+
+    const token = localStorage.getItem("token");
+
+    try {
+      const response = await deleteDoctor(doctor.id, token);
+      if (!response.success) {
+        renderAfterEleErrorMsg(
+          deleteBtn,
+          "Failed to delete doctor. Please check your input. ",
+        );
+        return;
+      }
+
+      alert(response.message);
+    } catch (error) {
+      console.error(error);
+      renderAfterEleErrorMsg(
+        deleteBtn,
+        "Something went wrong. Please try again in a few moments.",
+      );
+    }
+  });
+
+  return deleteBtn;
+}
+
+function createBookBtn(fn) {
+  const bookBtn = document.createElement("button");
+  bookBtn.classList.add("btn");
+  bookBtn.classList.add("book-btn");
+  bookBtn.textContent = "Book Now";
+  bookBtn.addEventListener("click", fn);
+  return bookBtn;
+}
+
+// TODO-2
+function showBookingOverlay(e, doctor, patientData) {
+  openModal("bookAppointment");
 }

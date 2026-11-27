@@ -1,57 +1,12 @@
-.main-content {
-  align-items: flex-start;
-}
-.search-section {
+.book-btn {
   width: 100%;
-}
-
-.search-bar,
-.filter-wrapper {
-  margin-left: 5rem;
-  width: 90%;
-}
-
-.filter-wrapper select {
-  padding: 10px;
-  border-radius: 5px;
-  font-size: 1.5rem;
-}
-
-.content {
-  margin: 2rem 5rem;
-}
-
-.doctor-card {
-  background-color: white;
-  font-size: 1.2rem;
-  text-align: center;
-  border-radius: 10px;
-}
-
-.card-content {
-  padding: 2rem 1rem;
-}
-
-.card-title {
-  font-size: 1.6rem;
-  color: darkcyan;
-  font-weight: 700;
-}
-
-.card-content > p {
-  padding: 10px;
-}
-
-.doctor-card button {
-  width: 100%;
-  margin: 0;
   padding: 1rem;
   border-radius: 0px 0px 10px 10px;
   background-color: #3f5277;
   color: white;
-  font-size: 1.2rem;
 }
 
-.doctor-card button:hover {
+.book-btn:hover {
   background-color: #32405e;
+  color: white;
 }

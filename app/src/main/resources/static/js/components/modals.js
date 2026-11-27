@@ -1,9 +1,6 @@
 // TODO-1: how to display and collect availability time
 
 export function openModal(type) {
-  // Finds #modal, #modal-body, and #closeModal.
-  // Builds different HTML inside #modal-body depending on type:
-  // (Later, header.js also calls openModal for 'addDoctor', so using an if / else if or switch makes it easy to expand later.)
   // Attaches a click listener on the modal's submit button that calls window.adminLoginHandler() or window.doctorLoginHandler().
 
   let modalContent = "";
@@ -125,6 +122,41 @@ export function openModal(type) {
         </section>  
 
         <button id="doctorSignUpBtn" class="btn" type="submit" onClick="adminAddDoctor()">Login</button>`;
+  }
+
+  // TODO-1
+  if (type === "bookAppointment") {
+    modalContent = `
+        <span id="closeModal" class="close-modal">&times;</span>
+        <h3>Book Appointment</h3>
+        <section class="input-section">
+          <label for="patientName"> Patient Name</label>
+          <input id="patientName" type="text" value="John Doe" />
+        </section>
+        <section class="input-section">
+          <label for="doctorName"> Doctor Name</label>
+          <input id="doctorName" type="text" value="Jenny Doe" />
+        </section>
+        <section class="input-section">
+          <label for="appointmentDate"> Date</label>
+          <input id="appointmentDate" type="date" />
+        </section>
+        <section class="input-section">
+          <label for="appointmentTime"> Time</label>
+          <select id="appointmentTime" class="drop-down">
+            <option value="0910">09:00-10:00</option>
+            <option value="0910">09:00-10:00</option>
+            <option value="0910">09:00-10:00</option>
+          </select>
+        </section>
+        <button
+          id="bookAppointmentBtn"
+          class="btn modal-btn"
+          type="submit"
+          onClick="bookAppointment()"
+        >
+          Book Appointment
+        </button>`;
   }
 
   document.getElementById("modal-body").innerHTML = modalContent;

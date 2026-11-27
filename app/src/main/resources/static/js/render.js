@@ -24,3 +24,10 @@ export function renderErrorMsg(msg) {
   const contentDiv = document.getElementById("content");
   contentDiv.innerHTML = `<p>${msg}</p>`;
 }
+
+function renderAfterEleErrorMsg(ele, msg) {
+  const ele = document.getElementById(ele);
+  const p = document.createElement("p");
+  p.textContent = msg;
+  ele.after(p);
+}
