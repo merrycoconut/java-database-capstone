@@ -1,9 +1,9 @@
-.main-content .filter-div {
+.main-content .filter-section {
   display: flex;
   flex-direction: column;
 }
 
-.filter-div > *,
+.filter-section > *,
 .add-doctor-btn {
   margin: 1rem 2rem;
 }
