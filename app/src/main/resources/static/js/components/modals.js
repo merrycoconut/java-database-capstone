@@ -7,7 +7,6 @@ export function openModal(type) {
   // 'signUpPatient' → inputs for patient details + Sign up button.
   if (type === "signUpPatient") {
     modalContent = `
-        <span id="closeModal" class="close-modal">&times;</span>
         <h3>Patient Sign Up</h3>
         <section class="input-section">
             <label for="name"> Name</label>
@@ -29,20 +28,24 @@ export function openModal(type) {
             <label for="address"> Address</label>
             <input id="address" type="text" />
         </section>
-        <button
-        id="patientSignUpBtn"
-        class="login-sign-btn"
-        type="submit"
-        onClick="signupPatient()"
-        >
-        Sign up
-        </button>`;
+        <div class="btns">
+            <button
+                id="patientSignUpBtn"
+                class="btn modal-btn"
+                type="submit"
+                onClick="signupPatient()"
+            >
+                Sign up
+            </button>
+            <button class="btn modal-btn close-modal-btn" id="closeModal">
+                Cancel
+            </button>
+        </div>`;
   }
 
   // 'adminLogin' → inputs for username and password + a Login button.
   if (type === "adminLogin") {
     modalContent = `
-        <span id="closeModal" class="close-modal">&times;</span>
         <h3>Admin Login</h3>
         <section class="input-section">
             <label for="username"> Username</label>
@@ -52,13 +55,17 @@ export function openModal(type) {
             <label for="password"> Password</label>
             <input id="password" type="password" />
         </section>
-        <button id="adminLoginBtn" class="login-sign-btn" type="submit" onClick="adminLoginHandler()" >Login</button>`;
+        <div class="btns">
+            <button id="adminLoginBtn" class="btn modal-btn" type="submit" onClick="adminLoginHandler()" >Login</button>
+            <button class="btn modal-btn close-modal-btn" id="closeModal">
+                Cancel
+            </button>
+        </div>`;
   }
 
   // 'doctorLogin' → inputs for email and password + a Login button.
   if (type === "doctorLogin") {
     modalContent = `
-        <span id="closeModal" class="close-modal">&times;</span>
         <h3>Doctor Login</h3>
         <section class="input-section">
             <label for="email"> Email</label>
@@ -68,14 +75,17 @@ export function openModal(type) {
             <label for="password"> Password</label>
             <input id="password" type="password" />
         </section>
-
-        <button id="doctorLoginBtn" class="login-sign-btn" type="submit" onClick="doctorLoginHandler()">Login</button>`;
+        <div class="btns">
+            <button id="doctorLoginBtn" class="btn modal-btn" type="submit" onClick="doctorLoginHandler()">Login</button>
+            <button class="btn modal-btn close-modal-btn" id="closeModal">
+                Cancel
+            </button>
+        </div>`;
   }
 
   // 'patientLogin' → inputs for email and password + a Login button.
   if (type === "patientLogin") {
     modalContent = `
-        <span id="closeModal" class="close-modal">&times;</span>
         <h3>Patient Login</h3>
         <section class="input-section">
             <label for="email"> Email</label>
@@ -85,15 +95,18 @@ export function openModal(type) {
             <label for="password"> Password</label>
             <input id="password" type="password" />
         </section>
-
-        <button id="patientLoginBtn" class="login-sign-btn" type="submit" onClick="patientLoginHandler()">Login</button>`;
+        <div class="btns">
+            <button id="patientLoginBtn" class="btn modal-btn" type="submit" onClick="patientLoginHandler()">Login</button>
+            <button class="btn modal-btn close-modal-btn" id="closeModal">
+                Cancel
+            </button>
+        </div>`;
   }
 
   // 'addDoctor' → inputs for doctor details + a submit button.
   // TODO-1
   if (type === "addDoctor") {
     modalContent = `
-        <span id="closeModal" class="close-modal">&times;</span>
         <h3>Add Doctor</h3>
         <section class="input-section">
             <label for="name"> Name</label>
@@ -119,18 +132,21 @@ export function openModal(type) {
             <label for="availability"> Availability time</label>
             <input id="availability" type="text" />
         </section>  
-
-        <button id="doctorSignUpBtn" class="btn" type="submit" onClick="adminAddDoctor()">Login</button>`;
+        <div class="btns">
+            <button id="doctorSignUpBtn" class="btn modal-btn" type="submit" onClick="adminAddDoctor()">Login</button>
+            <button class="btn modal-btn close-modal-btn" id="closeModal">
+                Cancel
+            </button>
+        </div>`;
   }
 
   // TODO-1
   if (type === "bookAppointment") {
     modalContent = `
-        <span id="closeModal" class="close-modal">&times;</span>
         <h3>Book Appointment</h3>
         <section class="input-section">
           <label for="patientName"> Patient Name</label>
-          <input id="patientName" type="text" value="John Doe" />
+          <input class="unchange-input" id="patientName" type="text" value="John Doe" />
         </section>
         <section class="input-section">
           <label for="doctorName"> Doctor Name</label>
@@ -148,14 +164,41 @@ export function openModal(type) {
             <option value="0910">09:00-10:00</option>
           </select>
         </section>
-        <button
-          id="bookAppointmentBtn"
-          class="btn modal-btn"
-          type="submit"
-          onClick="bookAppointment()"
-        >
-          Book Appointment
-        </button>`;
+        <div class="btns">
+          <button
+            id="bookAppointmentBtn"
+            class="btn modal-btn"
+            type="submit"
+            onClick="bookAppointment()"
+          >
+            Book Appointment
+          </button>
+          <button class="btn modal-btn close-modal-btn" id="closeModal">
+            Cancel
+          </button>
+        </div>`;
+  }
+
+  if (type === "viewPrescription") {
+    modalContent = `
+        <h3>View Prescription</h3>
+        <section class="input-section">
+          <label for="patientName"> Patient Name</label>
+          <input class="unchange-input" id="patientName" type="text" value="John Doe" />
+        </section>
+        <section class="input-section">
+          <label for="medicineName"> Medicine Names</label>
+          <input id="medicineName" type="text" value="Vitamin C tablets" />
+        </section>
+        <section class="input-section">
+          <label for="dosageInstructions"> Dosage Instructions</label>
+          <textarea id="dosageInstructions" rows="4" >Twice a day</textarea>
+        </section>
+        <section class="input-section">
+          <label for="additionalNotes"> Additional Notes</label>
+          <textarea id="additionalNotes" rows="4" >NA</textarea>
+        </section>
+        <button class="btn close-modal-btn" id="closeModal">Cancel</button>`;
   }
 
   document.getElementById("modal-body").innerHTML = modalContent;
