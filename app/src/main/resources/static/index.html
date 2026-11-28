@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Hospital CMS</title>
-    <link rel="stylesheet" href="./assets/css/index.css" />
     <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="./assets/css/index.css" />
     <script src="./js/util.js" defer></script>
     <script src="./js/render.js" defer></script>
     <script src="./js/components/header.js" defer></script>
@@ -15,17 +15,17 @@
     <div class="container">
       <div class="wrapper">
         <!-- Header Component Placeholder -->
-        <div id="header"><h1>Header</h1></div>
+        <div class="header" id="header"><h1>Header</h1></div>
 
         <!-- Main Content Area -->
         <main class="main-content">
           <h2>Select Your Role</h2>
           <div class="role-buttons">
-            <button id="adminBtn" onclick="openModal('admin')">Admin</button>
-            <button id="patientBtn" onclick="selectRole('patient')">
+            <button class="btn role-btn" id="adminBtn" onclick="openModal('adminLogin')">Admin</button>
+            <button class="btn role-btn" id="patientBtn" onclick="openModal('patientLogin')">
               Patient
             </button>
-            <button id="doctorBtn" onclick="openModal('doctor')">Doctor</button>
+            <button class="btn role-btn" id="doctorBtn" onclick="openModal('doctorLogin')">Doctor</button>
           </div>
         </main>
 
@@ -39,8 +39,5 @@
     </div>
 
     <script type="module" src="./js/services/index.js" defer></script>
-    <script src="./js/components/footer.js">
-      renderFooter();
-    </script>
   </body>
 </html>

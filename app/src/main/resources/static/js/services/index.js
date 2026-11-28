@@ -1,71 +1,45 @@
-import { openModal } from "../components/modals";
-import { API_BASE_URL } from "../config/config";
+import { API_BASE_URL } from "../config/config.js";
+import { parseJson } from "../util.js";
 
-const ADMIN_API = API_BASE_URL + "/admin";
+const ADMIN_API = API_BASE_URL + "/admin/login";
 const DOCTOR_API = API_BASE_URL + "/doctor/login";
-
-window.onload = function () {
-  const adminBtn = document.getElementById("adminLogin");
-  if (adminBtn) {
-    adminBtn.addEventListener("click", () => {
-      openModal("adminLogin");
-    });
-  }
-
-  const doctorBtn = document.getElementById("doctorLogin");
-  if (doctorBtn) {
-    doctorBtn.addEventListener("click", () => {
-      openModal("doctorLogin");
-    });
-  }
-};
+const PATIENT_API = API_BASE_URL + "/patient/login";
 
 export async function adminLoginHandler() {
-  try {
-    const username = document.getElementById("username").value;
-    const password = document.getElementById("password").value;
-    const admin = { username, password };
-
-    const response = await fetch(ADMIN_API, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(admin),
-    });
-
-    if (response.ok) {
-      const data = await response.json();
-      localStorage.setItem("token", data.token);
-      selectRole("admin");
-    } else {
-      throw new Error("Invalid credentials! ");
-    }
-  } catch (error) {
-    console.error("Admin login error:", error.message);
-    alert("Something went wrong. Please try again.");
-  }
+  await loginHelper("admin", ADMIN_API);
 }
 
 export async function doctorLoginHandler() {
+  await loginHelper("doctor", DOCTOR_API);
+}
+
+export async function patientLoginHandler() {
+  await loginHelper("patient", PATIENT_API);
+}
+
+async function loginHelper(role, API) {
   try {
     const email = document.getElementById("email").value;
     const password = document.getElementById("password").value;
-    const doctor = { email, password };
+    const roleInfo = { email, password };
 
-    const response = await fetch(DOCTOR_API, {
+    const response = await fetch(API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(doctor),
+      body: JSON.stringify(roleInfo),
     });
 
-    if (response.ok) {
-      const data = await response.json();
-      localStorage.setItem("token", data.token);
-      selectRole("doctor");
-    } else {
-      throw new Error("Invalid credentials! ");
+    const data = await parseJson(response);
+
+    if (!response.ok) {
+      alert("Invalid credentials! ");
+      return;
     }
+
+    localStorage.setItem("token", data.token);
+    selectRole(role);
   } catch (error) {
-    console.error("Doctor login error:", error.message);
+    console.error(error);
     alert("Something went wrong. Please try again.");
   }
 }

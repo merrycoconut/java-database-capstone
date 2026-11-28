@@ -1,5 +1,8 @@
 // TODO: click event listener to openModal
-// TODO: test
+
+import { tokenCheck } from "../util";
+
+document.addEventListener("DOMContentLoaded", renderHeader);
 
 function renderHeader() {
   // Checks the current page.We don't want to show the role-based header on the homepage
@@ -13,56 +16,75 @@ function renderHeader() {
   const token = localStorage.getItem("token");
 
   // Add the condition to check invalid handle button.
-  if (
-    (role === "loggedPatient" || role === "admin" || role === "doctor") &&
-    !token
-  ) {
-    localStorage.removeItem("userRole");
-    alert("Session expired or invalid login. Please log in again.");
-    window.location.href = "/";
-    return;
+  if (role === "loggedPatient" || role === "admin" || role === "doctor") {
+    if (!tokenCheck(token)) {
+      return;
+    }
   }
 
-  let headerContent = "";
+  let headerContent = `
+    <div class="header-title-div">
+      <img width="50" src="./assets/images/icon.png" />
+      <p class="header-title">Hospital CMS</p>
+    </div>`;
 
   // Injects the appropriate header HTML into the page.
   if (role == "admin") {
     headerContent += `
-        <button id="addDocBtn" class="admin-btn" onclick="openModal('addDoctor')">Add Doctor</button>
-        <a href="#" onclick="logout()">Logout</a>`;
+      <div class="header-action-div">
+        <button
+          id="addDocBtn"
+          class="header-action"
+          onclick="openModal('addDoctor')"
+        >
+          Add Doctor
+        </button>
+        <a class="header-action" href="#" onclick="logout()">Logout</a>
+      </div>`;
   }
 
   // doctor: Show "Home" and Logout
   if (role == "doctor") {
     headerContent += `
-        <a href="/home">Home</a>
-        <a href="#" onclick="logout()">Logout</a>`;
+      <div class="header-action-div">
+        <a class="header-action" href="/home">Home</a>  
+        <a class="header-action" href="#" onclick="logout()">Logout</a>
+      </div>`;
   }
 
   // patient: Show "Login" and "Sign Up"
   if (role == "patient") {
     headerContent += `
-        <button id="patientLoginBtn" class="patient-login-btn" onclick="openModal('loginPatient')">Login</button>
-        <button id="patientSignUpBtn" class="patient-sign--btn" onclick="openModal('signUpPatient')">Sign Up</button>`;
+      <div class="header-action-div">
+        <button
+          id="patientLoginBtn"
+          class="header-action"
+          onclick="openModal('patientLogin')"
+        >
+          Login
+        </button>
+        <button
+          id="patientSignUpBtn"
+          class="header-action"
+          onclick="openModal('signUpPatient')"
+        >
+          Sign Up
+        </button>
+      </div>`;
   }
 
   // loggedPatient: Show "Home", "Appointments", and Logout
   if (role == "loggedPatient") {
     headerContent += `
-        <a href="/home">Home</a>
-        <a href="/appointments">Appointments</a>
-        <a href="#" onclick="logout()">Logout</a>`;
+      <div class="header-action-div">
+        <a class="header-action" href="/home">Home</a>
+        <a class="header-action" href="/appointments">Appointments</a>
+        <a class="header-action" href="#" onclick="logoutPatient()">Logout</a>
+      </div>`;
   }
 
-  let headerDiv = document.getElementById(header);
-
+  const headerDiv = document.getElementById(header);
   headerDiv.innerHTML = headerContent;
-  attachHeaderButtonListeners();
-}
-
-function attachHeaderButtonListeners() {
-  console.log("test");
-  document.addEventListener("DOMContentLoaded", renderHeader);
 }
 
 function logout() {
@@ -70,12 +92,10 @@ function logout() {
   localStorage.removeItem("userRole");
   localStorage.removeItem("token");
 
-  // Redirect to homepage
   window.location.href = "/";
-
-  // For patient we can retain their "role" as just patient, not loggedPatient, to show login/signup again.
 }
 
+  // For patient we can retain their "role" as just patient, not loggedPatient, to show login/signup again.
 function logoutPatient() {
   // Remove token
   localStorage.removeItem("token");
@@ -83,6 +103,5 @@ function logoutPatient() {
   // Set role back to "patient"
   localStorage.setItem("userRole", "patient");
 
-  // Redirect to patient dashboard
   window.location.href = "/patientDashboard.html";
 }

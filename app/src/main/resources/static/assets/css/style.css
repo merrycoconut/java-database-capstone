@@ -17,10 +17,73 @@ body {
   justify-content: center;
 }
 
+/* header */
+.header {
+  background-color: #f8f9fa;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid gray;
+}
+
+.header-title-div,
+.header-action-div {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.header-action-div {
+  padding: 2rem;
+  gap: 3rem;
+}
+
+.header-action {
+  border: none;
+  padding: none;
+  background-color: #f8f9fa;
+  color: black;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.header-action:hover {
+  text-decoration: underline;
+}
+
+/* main content */
 .main-content {
   flex: 1;
   background-image: url("../images/background-img.jpg");
   background-position: right bottom 80%;
+}
+
+/* footer */
+.footer-nav {
+  display: flex;
+  justify-content: space-around;
+  padding: 2rem;
+}
+
+.footer-col > li {
+  list-style: none;
+  padding: 10px;
+}
+
+.icon-col {
+  align-self: center;
+}
+
+.footer-col-title {
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
 /* search bar */
