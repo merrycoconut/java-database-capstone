@@ -1,16 +1,23 @@
-package models;
+package com.src.main.model;
+
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Document(collection = "prescriptions")
 public class Prescription {
+
     @Id
     private Long id;
 
     @NotNull
     private String patientName;
-    
+
     @NotNull
     private Long appointmentId;
-    
+
     @NotNull
     @Size(min = 3, max = 100)
     private String medication;
@@ -18,12 +25,13 @@ public class Prescription {
     @NotNull
     @Size(min = 3, max = 20)
     private String dosage;
-    
+
     @Size(max = 200)
     private String doctorNotes;
 
-    public Prescription() {}
-    
+    public Prescription() {
+    }
+
     public Prescription(Long id, String patientName, Long apponitmentId, String medication, String dosage, String doctorNotes) {
         this.id = id;
         this.patientName = patientName;
@@ -33,11 +41,25 @@ public class Prescription {
         this.doctorNotes = doctorNotes;
     }
 
-    public String getPatientName() {return patientName;}
-    public Long getAppointmentId() {return appointmentId;}
-    public String getMedication() {return medication;}
-    public String getDosage() {return dosage;}
-    public String getDoctorNotes() {return doctorNotes;}
+    public String getPatientName() {
+        return patientName;
+    }
+
+    public Long getAppointmentId() {
+        return appointmentId;
+    }
+
+    public String getMedication() {
+        return medication;
+    }
+
+    public String getDosage() {
+        return dosage;
+    }
+
+    public String getDoctorNotes() {
+        return doctorNotes;
+    }
 
     public void setPatientName(String patientName) {
         this.patientName = patientName;
@@ -55,5 +77,4 @@ public class Prescription {
         this.doctorNotes = doctorNotes;
     }
 
-    
 }

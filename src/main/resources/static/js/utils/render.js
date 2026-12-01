@@ -1,4 +1,4 @@
-import { createDoctorCard } from "./components/doctorCard";
+import { createDoctorCard } from "../components/doctorCard";
 
 export function renderDoctorCards(data) {
   // Clears existing content.
@@ -18,7 +18,6 @@ export function renderDoctorCards(data) {
     contentDiv.appendChild(createDoctorCard(doctor));
   }
 }
-
 
 export function renderErrorMsg(msg) {
   const contentDiv = document.getElementById("content");

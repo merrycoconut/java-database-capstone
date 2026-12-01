@@ -1,15 +1,24 @@
-package models;
+package com.src.main.model;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 @Entity
-@Table(name="doctor")
-public class Doctor{
+@Table(name = "doctor")
+public class Doctor {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -26,7 +35,7 @@ public class Doctor{
     @Email
     private String email;
 
-    @Pattern(regexp = "\\d{10}", message = "Phone number must be 10 digits")    
+    @Pattern(regexp = "\\d{10}", message = "Phone number must be 10 digits")
     private String phone;
 
     @NotNull
@@ -36,7 +45,8 @@ public class Doctor{
     @ElementCollection
     private List<String> doctorAvailableTimes;
 
-    public Doctor() {}
+    public Doctor() {
+    }
 
     public Doctor(Long id, String name, String password, String email, String phone, List<String> doctorAvailableTimes) {
         this.id = id;
@@ -47,11 +57,25 @@ public class Doctor{
         this.doctorAvailableTimes = doctorAvailableTimes;
     }
 
-    public Long getId() {return id;}
-    public String getName() {return name;}
-    public String getPassword() {return password;}
-    public String getEmail() {return email;}
-    public String getPhone() {return phone;}
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
 
     public void setName(String name) {
         this.name = name;
